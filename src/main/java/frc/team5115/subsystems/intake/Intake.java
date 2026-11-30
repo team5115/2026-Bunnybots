@@ -47,11 +47,11 @@ public class Intake extends SubsystemBase implements MotorContainer {
 
     @AutoLogOutput
     public boolean isIntaking() {
-        return inputs.velocityRPM > 50;
+        return inputs.velocityRPM1 > 50 && inputs.velocityRPM2 > 50;
     }
 
     @AutoLogOutput
     public boolean isVomiting() {
-        return inputs.velocityRPM < -50;
+        return inputs.velocityRPM1 < -50 && inputs.velocityRPM2 < -50;
     }
 }

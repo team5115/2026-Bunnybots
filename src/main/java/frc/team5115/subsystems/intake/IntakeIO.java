@@ -8,10 +8,14 @@ import org.littletonrobotics.junction.AutoLog;
 public interface IntakeIO {
     @AutoLog
     public static class IntakeIOInputs {
-        public double velocityRPM = 0.0;
-        public double appliedVolts = 0.0;
-        public double currentAmps = 0.0;
-        public double motorTemperature = 0.0;
+        public double velocityRPM1 = 0.0;
+        public double appliedVolts1 = 0.0;
+        public double currentAmps1 = 0.0;
+        public double motorTemperature1 = 0.0;
+        public double velocityRPM2 = 0.0;
+        public double appliedVolts2 = 0.0;
+        public double currentAmps2 = 0.0;
+        public double motorTemperature2 = 0.0;
     }
 
     /** Updates the set of loggable inputs. */
