@@ -18,10 +18,6 @@ import frc.team5115.subsystems.drive.GyroIOSim;
 import frc.team5115.subsystems.drive.ModuleIO;
 import frc.team5115.subsystems.drive.ModuleIOSim;
 import frc.team5115.subsystems.drive.ModuleIOSparkMax;
-import frc.team5115.subsystems.indexer.Indexer;
-import frc.team5115.subsystems.indexer.IndexerIO;
-import frc.team5115.subsystems.indexer.IndexerIOSim;
-import frc.team5115.subsystems.indexer.IndexerIOSparkMax;
 import frc.team5115.subsystems.intake.Intake;
 import frc.team5115.subsystems.intake.IntakeIO;
 import frc.team5115.subsystems.intake.IntakeIOSim;
@@ -47,7 +43,6 @@ public class RobotContainer {
     private final PhotonVision vision;
     private final Intake intake;
     private final Arm arm;
-    private final Indexer indexer;
 
     private final RobotFaults faults;
     // Controllers
@@ -76,7 +71,6 @@ public class RobotContainer {
                                 (pose) -> {});
                 vision = new PhotonVision(new PhotonVisionIOReal(), drivetrain);
                 arm = new Arm(new ArmIOSparkMax());
-                indexer = new Indexer(new IndexerIOSparkMax());
 
                 break;
             case SIM:
@@ -95,7 +89,6 @@ public class RobotContainer {
                                 swerveSim::setSimulationWorldPose);
                 vision = new PhotonVision(new PhotonVisionIOSim(), drivetrain);
                 arm = new Arm(new ArmIOSim());
-                indexer = new Indexer(new IndexerIOSim());
                 break;
 
             default:
@@ -112,7 +105,6 @@ public class RobotContainer {
                                 (pose) -> {});
                 vision = new PhotonVision(new PhotonVisionIO() {}, drivetrain);
                 arm = new Arm(new ArmIO() {});
-                indexer = new Indexer(new IndexerIO() {});
 
                 break;
         }
@@ -161,9 +153,8 @@ public class RobotContainer {
         hitTargetConsumer = (v) -> SmartDashboard.putBoolean(targetKey, v);
 
         // Initialize bindings and robot faults
-        bindings = new Bindings(drivetrain, intake, indexer, arm);
-        faults =
-                new RobotFaults(drivetrain, vision, bindings::joysticksConnected, intake, indexer, arm);
+        bindings = new Bindings(drivetrain, intake, arm);
+        faults = new RobotFaults(drivetrain, vision, bindings::joysticksConnected, intake, arm);
 
         bindings.configureButtonBindings();
     }
@@ -198,7 +189,7 @@ public class RobotContainer {
     }
 
     public void simPeriodic() {
-        MapleSim.simPeriodic(intake, indexer);
+        MapleSim.simPeriodic(intake);
     }
 
     public void teleopInit() {

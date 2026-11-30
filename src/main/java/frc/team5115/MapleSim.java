@@ -10,7 +10,6 @@ import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.system.plant.DCMotor;
 import frc.team5115.Constants.AutoConstants;
 import frc.team5115.Constants.SwerveConstants;
-import frc.team5115.subsystems.indexer.Indexer;
 import frc.team5115.subsystems.intake.Intake;
 import org.ironmaple.simulation.IntakeSimulation;
 import org.ironmaple.simulation.SimulatedArena;
@@ -51,9 +50,7 @@ public class MapleSim {
         intakeSimulation.setGamePiecesCount(8);
     }
 
-    public static void initializeTriggers(Indexer indexer) {}
-
-    public static void simPeriodic(Intake intake, Indexer indexer) {
+    public static void simPeriodic(Intake intake) {
         SimulatedArena.getInstance().simulationPeriodic();
 
         if (intake.isIntaking()) {
