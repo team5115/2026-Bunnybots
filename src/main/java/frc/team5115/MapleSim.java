@@ -17,7 +17,6 @@ import org.ironmaple.simulation.drivesims.SwerveDriveSimulation;
 import org.ironmaple.simulation.drivesims.configs.DriveTrainSimulationConfig;
 import org.ironmaple.simulation.drivesims.configs.SwerveModuleSimulationConfig;
 import org.ironmaple.simulation.seasonspecific.evergreen.ArenaEvergreen;
-import org.ironmaple.simulation.seasonspecific.rebuilt2026.Arena2026Rebuilt;
 import org.littletonrobotics.junction.Logger;
 
 public class MapleSim {
@@ -36,8 +35,11 @@ public class MapleSim {
                         Meters.of(0.470),
                         IntakeSimulation.IntakeSide.FRONT,
                         25);
-        final Arena2026Rebuilt arena = (Arena2026Rebuilt) SimulatedArena.getInstance();
-        SimulatedArena.overrideInstance(new ArenaEvergreen(false));
+        SimulatedArena.overrideInstance(
+                new ArenaEvergreen(
+                        false)); // This goes first: override REBUILT field before initializing Evergreen for no
+        // collisions
+        final ArenaEvergreen arena = (ArenaEvergreen) SimulatedArena.getInstance();
         // SimulatedArena.getInstance().addGamePiece(new RebuiltFuelOnField(new Translation2d(3, 3)));
         arena.addDriveTrainSimulation(swerveSim);
         // arena.setEfficiencyMode(true);
