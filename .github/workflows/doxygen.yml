@@ -33,7 +33,7 @@ jobs:
         id: deployment
         with:
           # Ensure this matches OUTPUT_DIRECTORY + HTML_OUTPUT in your Doxyfile
-          path: 'Documentation/html'
+          path: 'docs/html'
 
   deploy:
       needs: build
