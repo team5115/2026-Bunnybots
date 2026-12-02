@@ -11,8 +11,7 @@ permissions:
   id-token: write
 
 jobs:
-  build-and-deploy:
-    environment: deployment
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -36,6 +35,12 @@ jobs:
           # Ensure this matches OUTPUT_DIRECTORY + HTML_OUTPUT in your Doxyfile
           path: 'Documentation/html'
 
+  deploy:
+      environment:
+        name: github-pages
+        url: ${{ steps.deployment.output.page_url }}
+      runs-on: ubuntu-latest
+      steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
