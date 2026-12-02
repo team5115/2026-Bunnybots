@@ -9,9 +9,9 @@
 - Add Carrot Carefully
     - Does it intake? Does it intake well?
 - Add Carrots until at max capacity
-- Vomit at intake hight
+- Vomit at intake height
 # Arm Testing
-- Check for correct range of motion manualy
+- Check for correct range of motion manually
 - Run motor without setpoints
 - PID/Sys ID tuning
     - Go to each setpoint
