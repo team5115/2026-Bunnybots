@@ -6,11 +6,9 @@ import static edu.wpi.first.units.Units.Volts;
 
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.system.plant.DCMotor;
 import frc.team5115.Constants.AutoConstants;
 import frc.team5115.Constants.SwerveConstants;
-import frc.team5115.subsystems.indexer.Indexer;
 import frc.team5115.subsystems.intake.Intake;
 import org.ironmaple.simulation.IntakeSimulation;
 import org.ironmaple.simulation.SimulatedArena;
@@ -20,7 +18,6 @@ import org.ironmaple.simulation.drivesims.configs.DriveTrainSimulationConfig;
 import org.ironmaple.simulation.drivesims.configs.SwerveModuleSimulationConfig;
 import org.ironmaple.simulation.seasonspecific.evergreen.ArenaEvergreen;
 import org.ironmaple.simulation.seasonspecific.rebuilt2026.Arena2026Rebuilt;
-import org.ironmaple.simulation.seasonspecific.rebuilt2026.RebuiltFuelOnField;
 import org.littletonrobotics.junction.Logger;
 
 public class MapleSim {
@@ -41,7 +38,7 @@ public class MapleSim {
                         25);
         final Arena2026Rebuilt arena = (Arena2026Rebuilt) SimulatedArena.getInstance();
         SimulatedArena.overrideInstance(new ArenaEvergreen(false));
-        SimulatedArena.getInstance().addGamePiece(new RebuiltFuelOnField(new Translation2d(3, 3)));
+        // SimulatedArena.getInstance().addGamePiece(new RebuiltFuelOnField(new Translation2d(3, 3)));
         arena.addDriveTrainSimulation(swerveSim);
         // arena.setEfficiencyMode(true);
     }
@@ -51,9 +48,7 @@ public class MapleSim {
         intakeSimulation.setGamePiecesCount(8);
     }
 
-    public static void initializeTriggers(Indexer indexer) {}
-
-    public static void simPeriodic(Intake intake, Indexer indexer) {
+    public static void simPeriodic(Intake intake) {
         SimulatedArena.getInstance().simulationPeriodic();
 
         if (intake.isIntaking()) {

@@ -8,7 +8,6 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.team5115.commands.DriveCommands;
 import frc.team5115.subsystems.arm.Arm;
 import frc.team5115.subsystems.drive.Drivetrain;
-import frc.team5115.subsystems.indexer.Indexer;
 import frc.team5115.subsystems.intake.Intake;
 
 public class Bindings {
@@ -19,7 +18,7 @@ public class Bindings {
     private final Intake intake;
     private final Arm arm;
 
-    public Bindings(Drivetrain drivetrain, Intake intake, Indexer indexer, Arm arm) {
+    public Bindings(Drivetrain drivetrain, Intake intake, Arm arm) {
         this.drivetrain = drivetrain;
         this.intake = intake;
         this.arm = arm;

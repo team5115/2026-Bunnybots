@@ -51,9 +51,9 @@ public final class Constants {
     public static final double TELEOP_BARF_BURP_TIME = 0.5;
     public static final double AUTO_BARF_BURP_TIME = 0.5;
 
-    public static final byte INTAKE_MOTOR_ID = 13;
-    public static final byte INDEXER_MOTOR_ID = 11;
-    public static final byte ARM_MOTOR_ID = 12;
+    public static final byte TOP_INTAKE_MOTOR_ID = 18;
+    public static final byte BOTTOM_INTAKE_MOTOR_ID = 19;
+    public static final byte ARM_MOTOR_ID = 20;
 
     public static final double LOOP_PERIOD_SECS = 0.02;
 
