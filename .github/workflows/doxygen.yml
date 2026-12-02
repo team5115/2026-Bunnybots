@@ -36,6 +36,7 @@ jobs:
           path: 'Documentation/html'
 
   deploy:
+      needs: build
       environment:
         name: github-pages
         url: ${{ steps.deployment.output.page_url }}
