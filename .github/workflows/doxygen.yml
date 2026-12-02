@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   build-and-deploy:
+    environment: github-pages
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
