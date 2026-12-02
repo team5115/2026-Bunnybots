@@ -1,0 +1,101 @@
+\doxysection{frc.\+team5115.\+util.\+Local\+ADStar\+AK Class Reference}
+\hypertarget{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k}{}\label{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k}\index{frc.team5115.util.LocalADStarAK@{frc.team5115.util.LocalADStarAK}}
+Inheritance diagram for frc.\+team5115.\+util.\+Local\+ADStar\+AK:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+boolean \doxymbox{\hyperlink{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a4b9aa2cf4ff5b9afcf74cdc448dcc31c}{is\+New\+Path\+Available}} ()
+\item 
+Path\+Planner\+Path \doxymbox{\hyperlink{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a4c2becd5a93a3dec108ee276b163dcaa}{get\+Current\+Path}} (Path\+Constraints constraints, Goal\+End\+State goal\+End\+State)
+\item 
+void \doxymbox{\hyperlink{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a7931feb300267587dfa6c6260a4e8928}{set\+Start\+Position}} (Translation2d start\+Position)
+\item 
+void \doxymbox{\hyperlink{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a0abc193b7f43aa3ebaaaa9f020326ce3}{set\+Goal\+Position}} (Translation2d goal\+Position)
+\item 
+void \doxymbox{\hyperlink{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a5a6e9ed27ff5f39eec129748a28b75f2}{set\+Dynamic\+Obstacles}} (List$<$ Pair$<$ Translation2d, Translation2d $>$ $>$ obs, Translation2d current\+Robot\+Pos)
+\end{DoxyCompactItemize}
+
+
+\label{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_doc-func-members}
+\Hypertarget{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a4c2becd5a93a3dec108ee276b163dcaa}\index{frc.team5115.util.LocalADStarAK@{frc.team5115.util.LocalADStarAK}!getCurrentPath@{getCurrentPath}}
+\index{getCurrentPath@{getCurrentPath}!frc.team5115.util.LocalADStarAK@{frc.team5115.util.LocalADStarAK}}
+\doxysubsubsection{\texorpdfstring{getCurrentPath()}{getCurrentPath()}}
+{\footnotesize\ttfamily \label{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a4c2becd5a93a3dec108ee276b163dcaa} 
+Path\+Planner\+Path frc.\+team5115.\+util.\+Local\+ADStar\+AK.\+get\+Current\+Path (\begin{DoxyParamCaption}\item[{Path\+Constraints}]{constraints}{, }\item[{Goal\+End\+State}]{goal\+End\+State}{}\end{DoxyParamCaption})}
+
+Get the most recently calculated path
+
+
+\begin{DoxyParams}{Parameters}
+{\em constraints} & The path constraints to use when creating the path \\
+\hline
+{\em goal\+End\+State} & The goal end state to use when creating the path \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The Path\+Planner\+Path created from the points calculated by the pathfinder 
+\end{DoxyReturn}
+\Hypertarget{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a4b9aa2cf4ff5b9afcf74cdc448dcc31c}\index{frc.team5115.util.LocalADStarAK@{frc.team5115.util.LocalADStarAK}!isNewPathAvailable@{isNewPathAvailable}}
+\index{isNewPathAvailable@{isNewPathAvailable}!frc.team5115.util.LocalADStarAK@{frc.team5115.util.LocalADStarAK}}
+\doxysubsubsection{\texorpdfstring{isNewPathAvailable()}{isNewPathAvailable()}}
+{\footnotesize\ttfamily \label{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a4b9aa2cf4ff5b9afcf74cdc448dcc31c} 
+boolean frc.\+team5115.\+util.\+Local\+ADStar\+AK.\+is\+New\+Path\+Available (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+Get if a new path has been calculated since the last time a path was retrieved
+
+\begin{DoxyReturn}{Returns}
+True if a new path is available 
+\end{DoxyReturn}
+\Hypertarget{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a5a6e9ed27ff5f39eec129748a28b75f2}\index{frc.team5115.util.LocalADStarAK@{frc.team5115.util.LocalADStarAK}!setDynamicObstacles@{setDynamicObstacles}}
+\index{setDynamicObstacles@{setDynamicObstacles}!frc.team5115.util.LocalADStarAK@{frc.team5115.util.LocalADStarAK}}
+\doxysubsubsection{\texorpdfstring{setDynamicObstacles()}{setDynamicObstacles()}}
+{\footnotesize\ttfamily \label{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a5a6e9ed27ff5f39eec129748a28b75f2} 
+void frc.\+team5115.\+util.\+Local\+ADStar\+AK.\+set\+Dynamic\+Obstacles (\begin{DoxyParamCaption}\item[{List$<$ Pair$<$ Translation2d, Translation2d $>$ $>$}]{obs}{, }\item[{Translation2d}]{current\+Robot\+Pos}{}\end{DoxyParamCaption})}
+
+Set the dynamic obstacles that should be avoided while pathfinding.
+
+
+\begin{DoxyParams}{Parameters}
+{\em obs} & A List of Translation2d pairs representing obstacles. Each Translation2d represents opposite corners of a bounding box. \\
+\hline
+{\em current\+Robot\+Pos} & The current position of the robot. This is needed to change the start position of the path to properly avoid obstacles \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a0abc193b7f43aa3ebaaaa9f020326ce3}\index{frc.team5115.util.LocalADStarAK@{frc.team5115.util.LocalADStarAK}!setGoalPosition@{setGoalPosition}}
+\index{setGoalPosition@{setGoalPosition}!frc.team5115.util.LocalADStarAK@{frc.team5115.util.LocalADStarAK}}
+\doxysubsubsection{\texorpdfstring{setGoalPosition()}{setGoalPosition()}}
+{\footnotesize\ttfamily \label{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a0abc193b7f43aa3ebaaaa9f020326ce3} 
+void frc.\+team5115.\+util.\+Local\+ADStar\+AK.\+set\+Goal\+Position (\begin{DoxyParamCaption}\item[{Translation2d}]{goal\+Position}{}\end{DoxyParamCaption})}
+
+Set the goal position to pathfind to
+
+
+\begin{DoxyParams}{Parameters}
+{\em goal\+Position} & Goal position on the field. f this is within an obstacle it will be moved to the nearest non-\/obstacle node. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a7931feb300267587dfa6c6260a4e8928}\index{frc.team5115.util.LocalADStarAK@{frc.team5115.util.LocalADStarAK}!setStartPosition@{setStartPosition}}
+\index{setStartPosition@{setStartPosition}!frc.team5115.util.LocalADStarAK@{frc.team5115.util.LocalADStarAK}}
+\doxysubsubsection{\texorpdfstring{setStartPosition()}{setStartPosition()}}
+{\footnotesize\ttfamily \label{classfrc_1_1team5115_1_1util_1_1_local_a_d_star_a_k_a7931feb300267587dfa6c6260a4e8928} 
+void frc.\+team5115.\+util.\+Local\+ADStar\+AK.\+set\+Start\+Position (\begin{DoxyParamCaption}\item[{Translation2d}]{start\+Position}{}\end{DoxyParamCaption})}
+
+Set the start position to pathfind from
+
+
+\begin{DoxyParams}{Parameters}
+{\em start\+Position} & Start position on the field. If this is within an obstacle it will be moved to the nearest non-\/obstacle node. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+frc/\+team5115/\+util/Local\+ADStar\+AK.\+java\end{DoxyCompactItemize}

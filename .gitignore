@@ -186,4 +186,7 @@ compile_commands.json
 # Eclipse generated file for annotation processors
 .factorypath
 
+# Ignore docs to prevent adds
+docs
+
 src/main/java/frc/team5115/BuildConstants.java
