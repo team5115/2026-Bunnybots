@@ -7,9 +7,8 @@
     "Blue"
   ],
   "autoFolders": [
-    "pathplanner R",
     "pathplanner B",
-    "testing choreo"
+    "pathplanner R"
   ],
   "defaultMaxVel": 5.0,
   "defaultMaxAccel": 14.0,
