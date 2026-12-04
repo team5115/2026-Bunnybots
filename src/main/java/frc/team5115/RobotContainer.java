@@ -5,7 +5,6 @@ import com.pathplanner.lib.auto.NamedCommands;
 import com.pathplanner.lib.path.PathConstraints;
 import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.util.FlippingUtil;
-
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.util.Units;
@@ -63,14 +62,18 @@ public class RobotContainer {
     private final BooleanConsumer hitTargetConsumer;
 
     // PathPlanner OTF
-    private static final PathConstraints PATHFINDING_CONSTRAINTS = 
-    new PathConstraints(
-    4.0, 4.0, // max speed (m/s) and max accel (m/s^2)
-    Units.degreesToRadians(540), Units.degreesToRadians(720)); // angular velocity and accel
+    private static final PathConstraints PATHFINDING_CONSTRAINTS =
+            new PathConstraints(
+                    4.0,
+                    4.0, // max speed (m/s) and max accel (m/s^2)
+                    Units.degreesToRadians(540),
+                    Units.degreesToRadians(720)); // angular velocity and accel
 
     /** The container for the robot. Contains subsystems, OI devices, and commands. */
     public RobotContainer() {
-        FlippingUtil.symmetryType = FlippingUtil.FieldSymmetry.kRotational; //flips across the centerline, remember this is here! 
+        FlippingUtil.symmetryType =
+                FlippingUtil.FieldSymmetry
+                        .kRotational; // flips across the centerline, remember this is here!
         switch (Constants.currentMode) {
             case REAL:
                 gyro = new GyroIONavx();
@@ -128,6 +131,7 @@ public class RobotContainer {
 
         // Set up auto routines
         autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
+        autoChooser.addOption("1 Carrot auto OTF path", getHybridAuto());
 
         // Set up SysId routines
         autoChooser.addOption(
@@ -176,35 +180,38 @@ public class RobotContainer {
     /** Register commands for pathplanner to use in autos. */
     private void registerCommands() {
         NamedCommands.registerCommand("Intake", AutoCommands.intake(intake, arm));
+        NamedCommands.registerCommand("Stow", AutoCommands.stow(intake, arm));
 
         NamedCommands.registerCommand("Deposit Oven", AutoCommands.deposit(intake, arm));
 
         System.out.println("Registered Commands");
     }
 
-    /** AutonomousPathReplanning - 12/03 TBD
-     * TODO: Finish Path and Simulate */
+    /** AutonomousPathReplanning - 12/03 TBD TODO: Finish Path and Simulate */
     public Command getHybridAuto() {
-        try{
-            // Load Chor Paths
-            PathPlannerPath choreoOvenCenter = PathPlannerPath.fromChoreoTrajectory("Oven_to_Bottom_Center");
-            PathPlannerPath choreoCenterOven = PathPlannerPath.fromChoreoTrajectory("Bottom_Center_to_Oven");
-            
-            // Target pose for dynamic OTF
-            Pose2d bottomCarrotPickupPose = new Pose2d(6.125, 3.15, Rotation2d.fromDegrees(0));
+        PathPlannerPath choreoOvenCenter;
+        PathPlannerPath choreoCenterOven;
 
-            return Commands.sequence(
-        
-                AutoBuilder.followPath(choreoOvenCenter),
+        // Load Chor Paths
+        try {
 
-                Commands.parallel(
-                    AutoBuilder.pathfindToPose(bottomCarrotPickupPose, PATHFINDING_CONSTRAINTS, 0.0),
-                    NamedCommands.getCommand("Intake")
-
-                ));
-        } catch (Exception e) { 
+            choreoOvenCenter = PathPlannerPath.fromChoreoTrajectory("Oven_to_Bottom_Center");
+            choreoCenterOven = PathPlannerPath.fromChoreoTrajectory("Bottom_Center_to_Oven");
+        } catch (Exception e) {
             return Commands.print("Failed to load Choreo paths");
         }
+
+        // Target pose for dynamic OTF
+        Pose2d bottomCarrotPickupPose = new Pose2d(6.125, 3.15, Rotation2d.fromDegrees(0));
+
+        return Commands.sequence(
+                AutoBuilder.followPath(choreoOvenCenter),
+                Commands.parallel(
+                        AutoBuilder.pathfindToPose(bottomCarrotPickupPose, PATHFINDING_CONSTRAINTS, 0.0),
+                        NamedCommands.getCommand("Intake")),
+                Commands.parallel(
+                        AutoBuilder.followPath(choreoCenterOven), NamedCommands.getCommand("Stow")),
+                arm.oven().andThen(arm.waitForSetpoint(2)).andThen(AutoCommands.deposit(intake, arm)));
     }
 
     /**

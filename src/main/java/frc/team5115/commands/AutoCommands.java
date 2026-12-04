@@ -11,6 +11,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import frc.team5115.Constants.AutoConstants;
 import frc.team5115.Constants.SwerveConstants;
 import frc.team5115.subsystems.arm.Arm;
+import frc.team5115.subsystems.arm.Arm.Position;
 import frc.team5115.subsystems.drive.Drivetrain;
 import frc.team5115.subsystems.intake.Intake;
 import java.text.DecimalFormat;
@@ -27,12 +28,39 @@ public class AutoCommands {
 
     private AutoCommands() {}
 
+    /**
+     * Goes to {@link Position.INTAKE intake} and runs the {@link Intake}
+     *
+     * @param intake {@link Intake}
+     * @param arm {@link Arm}
+     * @return A sequential command
+     */
     public static Command intake(Intake intake, Arm arm) {
         return arm.intake().andThen(intake.intake());
     }
 
+    /**
+     * Deosits a carrot in the oven
+     *
+     * @param intake {@link Intake}
+     * @param arm {@link Arm}
+     * @return A sequential command to raise the {@link Arm} to {@link
+     *     frc.team5115.subsystems.arm.Arm.Position.OVEN oven} with a timeout of 2 and then {@link
+     *     frc.team5115.subsystems.intake.Intake.vomit vomit}
+     */
     public static Command deposit(Intake intake, Arm arm) {
-        return arm.oven().andThen(intake.vomit());
+        return arm.goToAngle(Position.OVEN, 2).andThen(intake.vomit());
+    }
+
+    /**
+     * Stows the {@link Arm} and then stop the {@link Intake}
+     *
+     * @param intake {@link Intake}
+     * @param arm {@link Arm}
+     * @return A sequential command to stop the {@link Intake} and then stow the {@link Arm}
+     */
+    public static Command stow(Intake intake, Arm arm) {
+        return intake.stop().alongWith(arm.stow());
     }
 
     /**
