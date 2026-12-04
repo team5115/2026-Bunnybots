@@ -8,20 +8,20 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 0.8167627073285912,
-        "y": 3.2783120151136225
+        "x": 0.8571763899448037,
+        "y": 3.23792544099418
       },
       "isLocked": false,
       "linkedName": "Oven"
     },
     {
       "anchor": {
-        "x": 5.2619564332513065,
-        "y": 5.907621366355485
+        "x": 5.369,
+        "y": 5.173047769570687
       },
       "prevControl": {
-        "x": 5.946047773902961,
-        "y": 6.304147156218333
+        "x": 6.058814071072647,
+        "y": 5.486994970329189
       },
       "nextControl": null,
       "isLocked": false,
@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -45.0890030810521
+    "rotation": 0.0
   },
   "reversed": false,
   "folder": "Blue",

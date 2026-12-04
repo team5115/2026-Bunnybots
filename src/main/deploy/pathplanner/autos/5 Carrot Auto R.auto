@@ -51,6 +51,6 @@
     }
   },
   "resetOdom": true,
-  "folder": "pathplanner R",
+  "folder": "pathplanner B",
   "choreoAuto": false
 }

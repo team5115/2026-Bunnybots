@@ -5,7 +5,6 @@ import com.pathplanner.lib.auto.NamedCommands;
 import com.pathplanner.lib.path.PathConstraints;
 import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.util.FlippingUtil;
-
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.util.Units;
@@ -63,14 +62,18 @@ public class RobotContainer {
     private final BooleanConsumer hitTargetConsumer;
 
     // PathPlanner OTF
-    private static final PathConstraints PATHFINDING_CONSTRAINTS = 
-    new PathConstraints(
-    4.0, 4.0, // max speed (m/s) and max accel (m/s^2)
-    Units.degreesToRadians(540), Units.degreesToRadians(720)); // angular velocity and accel
+    private static final PathConstraints PATHFINDING_CONSTRAINTS =
+            new PathConstraints(
+                    4.0,
+                    4.0, // max speed (m/s) and max accel (m/s^2)
+                    Units.degreesToRadians(540),
+                    Units.degreesToRadians(720)); // angular velocity and accel
 
     /** The container for the robot. Contains subsystems, OI devices, and commands. */
     public RobotContainer() {
-        FlippingUtil.symmetryType = FlippingUtil.FieldSymmetry.kRotational; //flips across the centerline, remember this is here! 
+        FlippingUtil.symmetryType =
+                FlippingUtil.FieldSymmetry
+                        .kRotational; // flips across the centerline, remember this is here!
         switch (Constants.currentMode) {
             case REAL:
                 gyro = new GyroIONavx();
@@ -182,27 +185,25 @@ public class RobotContainer {
         System.out.println("Registered Commands");
     }
 
-    /** AutonomousPathReplanning - 12/03 TBD
-     * TODO: Finish Path and Simulate */
+    /** AutonomousPathReplanning - 12/03 TBD TODO: Finish Path and Simulate */
     public Command getHybridAuto() {
-        try{
+        try {
             // Load Chor Paths
-            PathPlannerPath choreoOvenCenter = PathPlannerPath.fromChoreoTrajectory("Oven_to_Bottom_Center");
-            PathPlannerPath choreoCenterOven = PathPlannerPath.fromChoreoTrajectory("Bottom_Center_to_Oven");
-            
+            PathPlannerPath choreoOvenCenter =
+                    PathPlannerPath.fromChoreoTrajectory("Oven_to_Bottom_Center");
+            PathPlannerPath choreoCenterOven =
+                    PathPlannerPath.fromChoreoTrajectory("Bottom_Center_to_Oven");
+
             // Target pose for dynamic OTF
             Pose2d bottomCarrotPickupPose = new Pose2d(6.125, 3.15, Rotation2d.fromDegrees(0));
 
             return Commands.sequence(
-        
-                AutoBuilder.followPath(choreoOvenCenter),
+                    AutoBuilder.followPath(choreoOvenCenter),
+                    Commands.parallel(
+                            AutoBuilder.pathfindToPose(bottomCarrotPickupPose, PATHFINDING_CONSTRAINTS, 0.0),
+                            NamedCommands.getCommand("Intake")));
 
-                Commands.parallel(
-                    AutoBuilder.pathfindToPose(bottomCarrotPickupPose, PATHFINDING_CONSTRAINTS, 0.0),
-                    NamedCommands.getCommand("Intake")
-
-                ));
-        } catch (Exception e) { 
+        } catch (Exception e) {
             return Commands.print("Failed to load Choreo paths");
         }
     }

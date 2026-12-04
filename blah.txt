@@ -1,0 +1,5 @@
+height: 20.828cm
+from elevator: 22.54cm
+from front bumper: 2.2225cm
+bumper to bumper inner: 76.2cm
+

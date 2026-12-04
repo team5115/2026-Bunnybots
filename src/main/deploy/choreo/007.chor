@@ -5,6 +5,20 @@
  "variables":{
   "expressions":{},
   "poses":{
+   "Top":{
+    "x":{
+     "exp":"5.369 m",
+     "val":5.369
+    },
+    "y":{
+     "exp":"5.173 m",
+     "val":5.173
+    },
+    "heading":{
+     "exp":"0 deg",
+     "val":0.0
+    }
+   },
    "botcarrot":{
     "x":{
      "exp":"6.125 m",
@@ -13,6 +27,20 @@
     "y":{
      "exp":"3.05 m",
      "val":3.05
+    },
+    "heading":{
+     "exp":"0 deg",
+     "val":0.0
+    }
+   },
+   "botcarrot2":{
+    "x":{
+     "exp":"6.692 m",
+     "val":6.692
+    },
+    "y":{
+     "exp":"3.067 m",
+     "val":3.067
     },
     "heading":{
      "exp":"0 deg",
@@ -31,6 +59,20 @@
     "heading":{
      "exp":"-90 deg",
      "val":-1.5707963267948966
+    }
+   },
+   "rightcarrot":{
+    "x":{
+     "exp":"botcarrot2.x",
+     "val":6.692
+    },
+    "y":{
+     "exp":"botcarrot2.y",
+     "val":3.067
+    },
+    "heading":{
+     "exp":"botcarrot2.heading",
+     "val":0.0
     }
    }
   }
