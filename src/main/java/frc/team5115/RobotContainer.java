@@ -158,6 +158,16 @@ public class RobotContainer {
                 drivetrain.sysIdSpinDynamic(SysIdRoutine.Direction.kReverse));
 
         autoChooser.addOption(
+                "Arm SysId (Quasistatic Forward)", arm.sysIdQuasistatic(SysIdRoutine.Direction.kForward));
+        autoChooser.addOption(
+                "Shooter SysId (Quasistatic Reverse)",
+                arm.sysIdQuasistatic(SysIdRoutine.Direction.kReverse));
+        autoChooser.addOption(
+                "Arm SysId (Dynamic Forward)", arm.sysIdDynamic(SysIdRoutine.Direction.kForward));
+        autoChooser.addOption(
+                "Arm SysId (Dynamic Reverse)", arm.sysIdDynamic(SysIdRoutine.Direction.kReverse));
+
+        autoChooser.addOption(
                 "Wheel Radius Characterization", AutoCommands.wheelRadiusCharacterization(drivetrain));
         autoChooser.addOption("In-Code Drive FF", AutoCommands.feedforwardCharacterization(drivetrain));
         autoChooser.addOption("Translate All SysIds", drivetrain.translateAllSysIds());

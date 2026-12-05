@@ -20,8 +20,7 @@ public class ArmIOSparkMax implements ArmIO {
         motor = new SparkMax(Constants.ARM_MOTOR_ID, MotorType.kBrushless);
         absoluteEncoder = motor.getAbsoluteEncoder();
         final SparkMaxConfig motorConfig = new SparkMaxConfig();
-        motorConfig.smartCurrentLimit(40, 40).idleMode(IdleMode.kCoast).inverted(true);
-        motorConfig.absoluteEncoder.positionConversionFactor(360);
+        motorConfig.smartCurrentLimit(40, 40).idleMode(IdleMode.kBrake).inverted(false);
         motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
@@ -40,7 +39,7 @@ public class ArmIOSparkMax implements ArmIO {
     @Override
     public void updateInputs(ArmIOInputs inputs) {
         inputs.armVelocityRPM = absoluteEncoder.getVelocity() * 60.0;
-        inputs.armAngle = Rotation2d.fromDegrees(absoluteEncoder.getPosition());
+        inputs.armAngle = Rotation2d.fromRadians(absoluteEncoder.getPosition());
         inputs.currentAmps = motor.getOutputCurrent();
         inputs.appliedVolts = motor.getAppliedOutput() * motor.getBusVoltage();
     }

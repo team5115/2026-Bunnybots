@@ -52,13 +52,13 @@ public final class Constants {
     public static final double AUTO_BARF_BURP_TIME = 0.5;
 
     public static final byte TOP_INTAKE_MOTOR_ID = 18;
-    public static final byte BOTTOM_INTAKE_MOTOR_ID = 19;
+    public static final byte BOTTOM_INTAKE_MOTOR_ID = 33;
     public static final byte ARM_MOTOR_ID = 20;
 
     public static final double LOOP_PERIOD_SECS = 0.02;
 
-    public static final double INTAKE_SPEED = 1.0;
-    public static final double INTAKE_VOMIT_SPEED = -1.0;
+    public static final double INTAKE_SPEED = 0.3;
+    public static final double INTAKE_VOMIT_SPEED = -0.6;
 
     public static final double INDEX_SPEED = 0.5;
     public static final double INDEX_REJECT_SPEED = -0.15;

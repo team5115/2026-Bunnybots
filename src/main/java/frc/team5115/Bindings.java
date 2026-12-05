@@ -109,6 +109,7 @@ public class Bindings {
 
         manipJoy.y().onTrue((arm.intake().andThen(intake.intake()))).onFalse(intake.stop());
         manipJoy.povDown().onTrue((arm.intake().andThen(intake.vomit()))).onFalse(intake.stop());
+        manipJoy.povUp().onTrue(intake.intake()).onFalse(intake.stop());
 
         manipJoy.b().onTrue(arm.oven());
 
