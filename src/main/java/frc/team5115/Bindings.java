@@ -56,6 +56,35 @@ public class Bindings {
                 .negate();
     }
 
+    /**
+     * Configures driver button bindings.<br>
+     * </br>
+     *
+     * <p>Drive Joy:
+     *
+     * <ul>
+     *   <li>Right bummper -> Hold for slow mode
+     *   <li>Right Joystick -> Turn robot
+     *   <li>Left Joystick -> Move robot
+     *   <li>Left Bummper -> Hold for robot relative
+     *   <li>X -> Stop Movement
+     *   <li>Start -> Reset gyro
+     *   <li>POV Up -> Override swerve curent limit to the maximum
+     *   <li>POV Down -> Remove swerve current limit override
+     * </ul>
+     *
+     * <br>
+     * </br> Manip Joy:
+     *
+     * <ul>
+     *   <li>Y -> Set arm to intake height and hold for intake
+     *   <li>B -> Set arm to oven
+     *   <li>A -> Set arm to pantry
+     *   <li>X -> Stow Arm
+     *   <li>Right Trigger -> Deposit carrot
+     *   <li>POV Down -> Hold for vomit
+     * </ul>
+     */
     public void configureButtonBindings() {
         final Trigger slowMode = driveJoy.rightBumper();
 
@@ -78,8 +107,8 @@ public class Bindings {
         //                 () -> -driveJoy.getLeftY(),
         //                 () -> -driveJoy.getLeftX()));
 
-        manipJoy.y().onTrue((arm.intake().andThen(intake.intake())));
-        manipJoy.povDown().onTrue((arm.intake().andThen(intake.vomit())));
+        manipJoy.y().onTrue((arm.intake().andThen(intake.intake()))).onFalse(intake.stop());
+        manipJoy.povDown().onTrue((arm.intake().andThen(intake.vomit()))).onFalse(intake.stop());
 
         manipJoy.b().onTrue(arm.oven());
 
@@ -87,7 +116,7 @@ public class Bindings {
 
         manipJoy.x().onTrue(arm.stow());
 
-        manipJoy.rightTrigger().onTrue(intake.vomit());
+        manipJoy.rightTrigger().onTrue(intake.vomit()).onFalse(intake.stop());
         // Hold left bumper to drive robot relative
         driveJoy
                 .leftBumper()
@@ -100,7 +129,7 @@ public class Bindings {
                                 () -> -driveJoy.getLeftX(),
                                 () -> -driveJoy.getRightX()));
 
-        driveJoy.rightTrigger().whileTrue(drivetrain.alignToOven());
+        // driveJoy.rightTrigger().whileTrue(drivetrain.alignToOven());
 
         driveJoy.x().onTrue(Commands.runOnce(drivetrain::stopWithX, drivetrain));
         driveJoy.start().onTrue(offsetGyro());

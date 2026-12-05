@@ -48,14 +48,14 @@ public class Arm extends SubsystemBase implements MotorContainer {
         switch (Constants.currentMode) {
             case REAL:
             case REPLAY:
-                ks = 0.0;
-                pid = new PIDController(0.0, 0.0, 0.0);
-                feedforward = new ArmFeedforward(ks, 0.0, 0.0, 0.0);
+                ks = 0.97072;
+                pid = new PIDController(0.072, 0.0, 0.0);
+                feedforward = new ArmFeedforward(ks, 0.62983, 0.838, 0.94448);
                 break;
             case SIM:
                 ks = 0.0;
-                feedforward = new ArmFeedforward(ks, 0.0, 0.0, 0.0);
-                pid = new PIDController(0.0, 0.0, 0.0);
+                feedforward = new ArmFeedforward(ks, 0.35, 0.135, 0.05);
+                pid = new PIDController(0.3, 0.0, 0.0);
                 break;
             default:
                 ks = 0.0;
