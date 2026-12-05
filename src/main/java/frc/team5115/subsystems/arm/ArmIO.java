@@ -1,6 +1,8 @@
 package frc.team5115.subsystems.arm;
 
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.SparkBase.ControlType;
+
 import edu.wpi.first.math.geometry.Rotation2d;
 import frc.team5115.util.InterfaceReplayCheck;
 import java.util.ArrayList;
@@ -20,6 +22,14 @@ public interface ArmIO {
     }
 
     public default void setArmVoltage(double volts) {
+        InterfaceReplayCheck.warnOnNotReplay();
+    }
+
+    public default void setArmAngle(double angle) {
+        InterfaceReplayCheck.warnOnNotReplay();
+    }
+
+    public default void setArmAngle(double angle, ControlType type) {
         InterfaceReplayCheck.warnOnNotReplay();
     }
 

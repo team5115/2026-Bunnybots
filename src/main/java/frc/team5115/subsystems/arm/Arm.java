@@ -14,6 +14,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.team5115.Constants;
+import frc.team5115.Constants.Mode;
 import frc.team5115.util.MotorContainer;
 import java.util.ArrayList;
 import org.littletonrobotics.junction.AutoLogOutput;
@@ -48,9 +49,9 @@ public class Arm extends SubsystemBase implements MotorContainer {
         switch (Constants.currentMode) {
             case REAL:
             case REPLAY:
-                ks = 0.97072;
-                pid = new PIDController(0.072, 0.0, 0.0);
-                feedforward = new ArmFeedforward(ks, 0.62983, 0.838, 0.94448);
+                ks = 0.0;
+                pid = new PIDController(0.0, 0.0, 0.0);
+                feedforward = new ArmFeedforward(ks, 0.0, 0.0, 0.0);
                 break;
             case SIM:
                 ks = 0.0;
@@ -114,11 +115,19 @@ public class Arm extends SubsystemBase implements MotorContainer {
     }
 
     public Command setAngle(Position setpoint) {
+        if(Constants.currentMode == Mode.SIM) {
+            return Commands.runOnce(
+                    () -> {
+                        pid.setSetpoint(setpoint.rotation.getDegrees());
+                        position = setpoint;
+                    });
+        }
+
         return Commands.runOnce(
-                () -> {
-                    pid.setSetpoint(setpoint.rotation.getDegrees());
-                    position = setpoint;
-                });
+            () -> {
+                io.setArmAngle(setpoint.rotation.getDegrees());
+                position = setpoint;
+            });
     }
 
     public Command goToAngle(Position setpoint, double timeout) {

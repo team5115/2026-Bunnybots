@@ -19,6 +19,7 @@ public class ArmIOSim implements ArmIO {
         voltage = 0.0;
     }
 
+    @Override
     public void updateInputs(ArmIOInputs inputs) {
         arm.update(Constants.LOOP_PERIOD_SECS);
 
@@ -28,6 +29,7 @@ public class ArmIOSim implements ArmIO {
         inputs.armVelocityRPM = arm.getVelocityRadPerSec() * 60.0;
     }
 
+    @Override
     public void setArmVoltage(double volts) {
         voltage = MathUtil.clamp(volts, -12.0, 12.0);
         arm.setInputVoltage(voltage);
