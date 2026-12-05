@@ -10,6 +10,7 @@
     - Does it intake? Does it intake well?
 - Add Carrots until at max capacity
 - Vomit at intake height
+
 # Arm Testing
 - Check for correct range of motion manually
 - Run motor without setpoints
