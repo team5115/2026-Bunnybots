@@ -82,7 +82,7 @@ public class Bindings {
      *   <li>A -> Set arm to pantry
      *   <li>X -> Stow Arm
      *   <li>Right Trigger -> Deposit carrot
-     *   <li>POV Down -> Hold for vomit
+     *   <li>POV Down -> Hold for outtake
      * </ul>
      */
     public void configureButtonBindings() {
@@ -108,7 +108,10 @@ public class Bindings {
         //                 () -> -driveJoy.getLeftX()));
 
         manipJoy.y().onTrue((arm.intake().andThen(intake.intake()))).onFalse(intake.stop());
-        manipJoy.povDown().onTrue((arm.intake().andThen(intake.vomit()))).onFalse(intake.stop());
+        manipJoy
+                .povDown()
+                .onTrue((arm.intake().andThen(DriveCommands.fancyOuttake(arm, intake))))
+                .onFalse(intake.stop());
         manipJoy.povUp().onTrue(intake.intake()).onFalse(intake.stop());
 
         manipJoy.b().onTrue(arm.oven());
@@ -117,7 +120,7 @@ public class Bindings {
 
         manipJoy.x().onTrue(arm.stow());
 
-        manipJoy.rightTrigger().onTrue(intake.vomit()).onFalse(intake.stop());
+        manipJoy.rightTrigger().onTrue(DriveCommands.fancyOuttake(arm, intake)).onFalse(intake.stop());
         // Hold left bumper to drive robot relative
         driveJoy
                 .leftBumper()

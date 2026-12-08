@@ -41,6 +41,10 @@ public class Intake extends SubsystemBase implements MotorContainer {
         return run(Constants.INTAKE_SPEED);
     }
 
+    public Command pantryVomit() {
+        return run(Constants.INTAKE_VOMIT_PANTRY_SPEED);
+    }
+
     public Command vomit() {
         return run(Constants.INTAKE_VOMIT_SPEED);
     }

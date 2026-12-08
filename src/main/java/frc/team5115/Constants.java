@@ -59,6 +59,7 @@ public final class Constants {
 
     public static final double INTAKE_SPEED = 0.3;
     public static final double INTAKE_VOMIT_SPEED = -0.6;
+    public static final double INTAKE_VOMIT_PANTRY_SPEED = -0.3;
 
     public static final double INDEX_SPEED = 0.5;
     public static final double INDEX_REJECT_SPEED = -0.15;

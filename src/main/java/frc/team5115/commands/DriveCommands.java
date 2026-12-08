@@ -9,7 +9,10 @@ import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.team5115.Constants.SwerveConstants;
+import frc.team5115.subsystems.arm.Arm;
+import frc.team5115.subsystems.arm.Arm.Position;
 import frc.team5115.subsystems.drive.Drivetrain;
+import frc.team5115.subsystems.intake.Intake;
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 
@@ -99,6 +102,23 @@ public class DriveCommands {
         LinearVelocity(double vx, double vy) {
             x = vx;
             y = vy;
+        }
+    }
+
+    /**
+     * Outtakes at diffrent speeds depending on arm angle
+     *
+     * @param arm
+     * @param intake
+     * @return
+     */
+    public static Command fancyOuttake(Arm arm, Intake intake) {
+        if (arm.getPosition() == Position.PANTRY) {
+            return intake.pantryVomit();
+        } else if (arm.getPosition() == Position.STOWED) {
+            return intake.stop();
+        } else {
+            return intake.vomit();
         }
     }
 }
