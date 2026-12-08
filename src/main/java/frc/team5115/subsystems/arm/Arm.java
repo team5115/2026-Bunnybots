@@ -31,7 +31,7 @@ public class Arm extends SubsystemBase implements MotorContainer {
     private Position position = Position.INTAKE;
 
     public enum Position {
-        INTAKE(Units.radiansToDegrees(0.57)),
+        INTAKE(Units.radiansToDegrees(0.575)),
         STOWED(Units.radiansToDegrees(0.3)),
         OVEN(Units.radiansToDegrees(0.47)),
         PANTRY(Units.radiansToDegrees(0.35)); // TODO: Put in constants
@@ -50,7 +50,7 @@ public class Arm extends SubsystemBase implements MotorContainer {
             case REAL:
             case REPLAY:
                 ks = 1;
-                pid = new PIDController(0.8, 0.0, 0.15);
+                pid = new PIDController(0.8, 0.0, 0.1);
                 feedforward = new ArmFeedforward(ks, 0.62983, 0.838, 0.94448);
                 break;
             case SIM:
