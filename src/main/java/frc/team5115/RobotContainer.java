@@ -15,6 +15,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.team5115.commands.AutoCommands;
 import frc.team5115.subsystems.arm.Arm;
+import frc.team5115.subsystems.arm.Arm.Position;
 import frc.team5115.subsystems.arm.ArmIO;
 import frc.team5115.subsystems.arm.ArmIOSim;
 import frc.team5115.subsystems.arm.ArmIOSparkMax;
@@ -34,6 +35,7 @@ import frc.team5115.subsystems.vision.PhotonVisionIO;
 import frc.team5115.subsystems.vision.PhotonVisionIOReal;
 import frc.team5115.subsystems.vision.PhotonVisionIOSim;
 import java.util.function.BooleanSupplier;
+import java.util.function.DoubleSupplier;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -60,6 +62,12 @@ public class RobotContainer {
 
     private final BooleanSupplier hitTargetSupplier;
     private final BooleanConsumer hitTargetConsumer;
+
+    // Setpoint suppliers
+    private final DoubleSupplier intakeSP;
+    private final DoubleSupplier stowedSP;
+    private final DoubleSupplier ovenSP;
+    private final DoubleSupplier pantrySP;
 
     // PathPlanner OTF
     private static final PathConstraints PATHFINDING_CONSTRAINTS =
@@ -179,6 +187,25 @@ public class RobotContainer {
         hitTargetSupplier = () -> SmartDashboard.getBoolean(targetKey, false);
         hitTargetConsumer = (v) -> SmartDashboard.putBoolean(targetKey, v);
 
+        final String intakeAngleKey = "Intake Angle Input";
+        SmartDashboard.putNumber(intakeAngleKey, Position.INTAKE.rotation.getDegrees());
+        intakeSP =
+                () -> SmartDashboard.getNumber(intakeAngleKey, Position.INTAKE.rotation.getDegrees());
+
+        final String stowedAngleKey = "Stowed Angle Input";
+        final double posStow = Position.STOWED.rotation.getDegrees(); // in degrees
+        SmartDashboard.putNumber(stowedAngleKey, posStow);
+        stowedSP = () -> SmartDashboard.getNumber(stowedAngleKey, posStow);
+
+        final String ovenAngleKey = "Oven Angle Input";
+        SmartDashboard.putNumber(ovenAngleKey, Position.OVEN.rotation.getDegrees());
+        ovenSP = () -> SmartDashboard.getNumber(ovenAngleKey, Position.OVEN.rotation.getDegrees());
+
+        final String pantryAngleKey = "Pantry Angle Input";
+        SmartDashboard.putNumber(pantryAngleKey, Position.PANTRY.rotation.getDegrees());
+        pantrySP =
+                () -> SmartDashboard.getNumber(pantryAngleKey, Position.PANTRY.rotation.getDegrees());
+
         // Initialize bindings and robot faults
         bindings = new Bindings(drivetrain, intake, arm);
         faults = new RobotFaults(drivetrain, vision, bindings::joysticksConnected, intake, arm);
@@ -231,6 +258,11 @@ public class RobotContainer {
         if (hitTargetSupplier.getAsBoolean()) {
             hitTargetConsumer.accept(false);
         }
+
+        Position.INTAKE.changeSP(Rotation2d.fromDegrees(intakeSP.getAsDouble()));
+        Position.STOWED.changeSP(Rotation2d.fromDegrees(stowedSP.getAsDouble()));
+        Position.OVEN.changeSP(Rotation2d.fromDegrees(ovenSP.getAsDouble()));
+        Position.PANTRY.changeSP(Rotation2d.fromDegrees(pantrySP.getAsDouble()));
 
         Logger.recordOutput("Info/IsRedAlliance?", Constants.isRedAlliance());
         Logger.recordOutput("Info/IsAutomationEnabled?", bindings.automationEnabled());

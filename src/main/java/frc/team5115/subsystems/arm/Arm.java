@@ -31,15 +31,19 @@ public class Arm extends SubsystemBase implements MotorContainer {
     private Position position = Position.INTAKE;
 
     public enum Position {
-        INTAKE(Units.radiansToDegrees(0.575)),
-        STOWED(Units.radiansToDegrees(0.3)),
-        OVEN(Units.radiansToDegrees(0.47)),
+        INTAKE(37.3),
+        STOWED(11.8),
+        OVEN(31),
         PANTRY(Units.radiansToDegrees(0.35)); // TODO: Put in constants
 
-        public final Rotation2d rotation;
+        public Rotation2d rotation;
 
         Position(double angleDeg) {
             rotation = Rotation2d.fromDegrees(angleDeg);
+        }
+
+        public void changeSP(Rotation2d newRotation) {
+            this.rotation = newRotation;
         }
     }
 
@@ -49,14 +53,14 @@ public class Arm extends SubsystemBase implements MotorContainer {
         switch (Constants.currentMode) {
             case REAL:
             case REPLAY:
-                ks = 1;
-                pid = new PIDController(0.8, 0.0, 0.1);
-                feedforward = new ArmFeedforward(ks, 0.62983, 0.838, 0.94448);
+                ks = 2.1961;
+                pid = new PIDController(9.25, 0.0, 1.75);
+                feedforward = new ArmFeedforward(ks, 0.3, 0.038074, 0.059283); // kg: 561.46
                 break;
             case SIM:
                 ks = 0.0;
                 feedforward = new ArmFeedforward(ks, 0.35, 0.135, 0.05);
-                pid = new PIDController(0.3, 0.0, 0.0);
+                pid = new PIDController(0.1, 0.0, 0.0);
                 break;
             default:
                 ks = 0.0;
@@ -65,7 +69,7 @@ public class Arm extends SubsystemBase implements MotorContainer {
                 break;
         }
 
-        pid.setTolerance(5);
+        pid.setTolerance(0.5);
         pid.setSetpoint(position.rotation.getDegrees());
 
         sysId =
@@ -103,9 +107,18 @@ public class Arm extends SubsystemBase implements MotorContainer {
                         MathUtil.inputModulus(position.rotation.getRadians(), -Math.PI, Math.PI), speed);
         voltage = MathUtil.clamp(voltage, -10, +10);
 
+        if (position == Position.INTAKE
+                && Math.abs(inputs.armAngle.getDegrees() - pid.getSetpoint()) < 1) {
+            voltage = 0;
+        }
+
         if (Math.abs(voltage) < 0.1) {
             voltage = 0;
         }
+
+        // if (!canMove()) {
+        //     voltage = 0;
+        // }
 
         io.setArmVoltage(voltage);
     }
@@ -124,6 +137,14 @@ public class Arm extends SubsystemBase implements MotorContainer {
 
     public Command goToAngle(Position setpoint, double timeout) {
         return setAngle(setpoint).andThen(waitForSetpoint(timeout));
+    }
+
+    public boolean canMove() {
+        if (inputs.armAngle.getDegrees() < Position.INTAKE.rotation.getDegrees() - 10
+                || inputs.armAngle.getDegrees() > 10) {
+            return false;
+        }
+        return true;
     }
 
     @AutoLogOutput

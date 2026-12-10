@@ -13,6 +13,7 @@ public interface ArmIO {
         public double armVelocityRPM = 0;
         public double currentAmps = 0;
         public double appliedVolts = 0;
+        public double motorVelocityRPM = 0;
     }
 
     public default void updateInputs(ArmIOInputs inputs) {

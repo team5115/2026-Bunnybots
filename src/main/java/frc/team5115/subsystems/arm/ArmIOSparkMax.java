@@ -2,6 +2,7 @@ package frc.team5115.subsystems.arm;
 
 import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.PersistMode;
+import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
@@ -16,9 +17,12 @@ public class ArmIOSparkMax implements ArmIO {
 
     private final AbsoluteEncoder absoluteEncoder;
 
+    private final RelativeEncoder encoder;
+
     public ArmIOSparkMax() {
         motor = new SparkMax(Constants.ARM_MOTOR_ID, MotorType.kBrushless);
         absoluteEncoder = motor.getAbsoluteEncoder();
+        encoder = motor.getEncoder();
         final SparkMaxConfig motorConfig = new SparkMaxConfig();
         motorConfig.smartCurrentLimit(40, 40).idleMode(IdleMode.kBrake).inverted(false);
         motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
@@ -40,6 +44,7 @@ public class ArmIOSparkMax implements ArmIO {
     public void updateInputs(ArmIOInputs inputs) {
         inputs.armVelocityRPM = absoluteEncoder.getVelocity() * 60.0;
         inputs.armAngle = Rotation2d.fromRadians(absoluteEncoder.getPosition());
+        inputs.motorVelocityRPM = encoder.getVelocity();
         inputs.currentAmps = motor.getOutputCurrent();
         inputs.appliedVolts = motor.getAppliedOutput() * motor.getBusVoltage();
     }
