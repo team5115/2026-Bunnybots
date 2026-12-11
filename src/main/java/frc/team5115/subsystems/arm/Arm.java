@@ -24,11 +24,14 @@ public class Arm extends SubsystemBase implements MotorContainer {
     private final ArmIO io;
     private final ArmIOInputsAutoLogged inputs = new ArmIOInputsAutoLogged();
     private final ArmFeedforward feedforward;
-    private final PIDController pid;
+    public final PIDController pid;
     private final double ks;
     private final SysIdRoutine sysId;
     public Trigger filterTrigger;
     private Position position = Position.INTAKE;
+
+    private Rotation2d oldAngle;
+    public boolean negative;
 
     public enum Position {
         INTAKE(37.3),
@@ -94,14 +97,22 @@ public class Arm extends SubsystemBase implements MotorContainer {
         Logger.recordOutput("Arm/RealVelocityRadsPerSec", inputs.armVelocityRPM / 60d * 2d * Math.PI);
         Logger.recordOutput(
                 "Arm/RealAngleRads",
-                MathUtil.inputModulus(inputs.armAngle.getRadians(), -Math.PI, Math.PI));
-        Logger.recordOutput("Arm/Real Degrees", inputs.armAngle.getDegrees());
+                MathUtil.inputModulus(negative ? -(Math.PI - inputs.armAngle.getRadians()) : inputs.armAngle.getRadians(), -Math.PI, Math.PI));
+        Logger.recordOutput("Arm/Real Degrees", negative ? -(360 - inputs.armAngle.getDegrees()) : inputs.armAngle.getDegrees());
         Logger.recordOutput("Arm/Setpoint Degrees", pid.getSetpoint());
         Logger.recordOutput("Arm/At Setpoint?", pid.atSetpoint());
+        
+        if(oldAngle.getDegrees() - inputs.armAngle.getDegrees() > 60){
+            negative = true;
+        } else if(oldAngle.getDegrees() - inputs.armAngle.getDegrees() < 60) {
+            negative = false;
+        }
+        
+        oldAngle = inputs.armAngle;
 
         // Update the pids and feedforward
         final double speed =
-                pid.calculate(MathUtil.inputModulus(inputs.armAngle.getDegrees(), -180, 180));
+                pid.calculate(MathUtil.inputModulus(negative ? -(360 - inputs.armAngle.getDegrees()) : inputs.armAngle.getDegrees(), -180, 180));
         double voltage =
                 feedforward.calculate(
                         MathUtil.inputModulus(position.rotation.getRadians(), -Math.PI, Math.PI), speed);
@@ -115,10 +126,6 @@ public class Arm extends SubsystemBase implements MotorContainer {
         if (Math.abs(voltage) < 0.1) {
             voltage = 0;
         }
-
-        // if (!canMove()) {
-        //     voltage = 0;
-        // }
 
         io.setArmVoltage(voltage);
     }
@@ -139,12 +146,11 @@ public class Arm extends SubsystemBase implements MotorContainer {
         return setAngle(setpoint).andThen(waitForSetpoint(timeout));
     }
 
-    public boolean canMove() {
-        if (inputs.armAngle.getDegrees() < Position.INTAKE.rotation.getDegrees() - 10
-                || inputs.armAngle.getDegrees() > 10) {
-            return false;
-        }
-        return true;
+    public Command changePid(double kp, double ki, double kd) {
+        return Commands.runOnce(() -> {pid.setP(kp);
+        pid.setP(kp);
+        pid.setP(kp);}, this);
+        
     }
 
     @AutoLogOutput

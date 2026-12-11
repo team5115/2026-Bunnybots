@@ -1,5 +1,7 @@
 package frc.team5115;
 
+import java.util.function.DoubleSupplier;
+
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -85,7 +87,7 @@ public class Bindings {
      *   <li>POV Down -> Hold for outtake
      * </ul>
      */
-    public void configureButtonBindings() {
+    public void configureButtonBindings(DoubleSupplier kp, DoubleSupplier ki, DoubleSupplier kd) {
         final Trigger slowMode = driveJoy.rightBumper();
 
         drivetrain.setDefaultCommand(
@@ -121,6 +123,8 @@ public class Bindings {
         manipJoy.x().onTrue(arm.stow());
 
         manipJoy.rightTrigger().onTrue(DriveCommands.fancyOuttake(arm, intake)).onFalse(intake.stop());
+
+        manipJoy.leftBumper().onTrue(arm.changePid(kp.getAsDouble(), ki.getAsDouble(), kd.getAsDouble()));
         // Hold left bumper to drive robot relative
         driveJoy
                 .leftBumper()

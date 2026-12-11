@@ -69,6 +69,11 @@ public class RobotContainer {
     private final DoubleSupplier ovenSP;
     private final DoubleSupplier pantrySP;
 
+    // Arm Pid suppliers
+    private final DoubleSupplier kP;
+    private final DoubleSupplier kI;
+    private final DoubleSupplier kD;
+
     // PathPlanner OTF
     private static final PathConstraints PATHFINDING_CONSTRAINTS =
             new PathConstraints(
@@ -206,11 +211,26 @@ public class RobotContainer {
         pantrySP =
                 () -> SmartDashboard.getNumber(pantryAngleKey, Position.PANTRY.rotation.getDegrees());
 
+        final String armPKey = "Arm P supplier";
+        SmartDashboard.putNumber(armPKey, arm.pid.getP());
+        kP =
+                () -> SmartDashboard.getNumber(armPKey, arm.pid.getP());
+
+        final String armIKey = "Arm I supplier";
+        SmartDashboard.putNumber(armIKey, arm.pid.getI());
+        kI =
+                () -> SmartDashboard.getNumber(armIKey, arm.pid.getI());
+
+        final String armDKey = "Arm D supplier";
+        SmartDashboard.putNumber(armDKey, arm.pid.getD());
+        kD =
+                () -> SmartDashboard.getNumber(armDKey, arm.pid.getD());
+
         // Initialize bindings and robot faults
         bindings = new Bindings(drivetrain, intake, arm);
         faults = new RobotFaults(drivetrain, vision, bindings::joysticksConnected, intake, arm);
 
-        bindings.configureButtonBindings();
+        bindings.configureButtonBindings(kP, kI, kD);
     }
 
     /** Register commands for pathplanner to use in autos. */
