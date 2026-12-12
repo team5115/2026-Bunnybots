@@ -19,6 +19,8 @@ public class ArmIOSparkMax implements ArmIO {
 
     private final RelativeEncoder encoder;
 
+    private boolean negate = false;
+
     public ArmIOSparkMax() {
         motor = new SparkMax(Constants.ARM_MOTOR_ID, MotorType.kBrushless);
         absoluteEncoder = motor.getAbsoluteEncoder();
@@ -43,9 +45,16 @@ public class ArmIOSparkMax implements ArmIO {
     @Override
     public void updateInputs(ArmIOInputs inputs) {
         inputs.armVelocityRPM = absoluteEncoder.getVelocity() * 60.0;
-        inputs.armAngle = Rotation2d.fromRadians(absoluteEncoder.getPosition());
+        inputs.armAngle =
+                Rotation2d.fromRadians(
+                        negate ? -absoluteEncoder.getPosition() + (Math.PI) : absoluteEncoder.getPosition());
         inputs.motorVelocityRPM = encoder.getVelocity();
         inputs.currentAmps = motor.getOutputCurrent();
         inputs.appliedVolts = motor.getAppliedOutput() * motor.getBusVoltage();
+    }
+
+    @Override
+    public void setNegative(boolean negative) {
+        negate = negative;
     }
 }
