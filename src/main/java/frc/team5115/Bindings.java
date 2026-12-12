@@ -109,11 +109,8 @@ public class Bindings {
         //                 () -> -driveJoy.getLeftX()));
 
         manipJoy.y().onTrue((arm.intake().andThen(intake.intake()))).onFalse(intake.stop());
-        manipJoy
-                .povDown()
-                .onTrue((arm.intake().andThen(DriveCommands.fancyOuttake(arm, intake))))
-                .onFalse(intake.stop());
-        manipJoy.povUp().onTrue(intake.intake()).onFalse(intake.stop());
+        manipJoy.povDown().onTrue((intake.pantryVomit())).onFalse(intake.stop());
+        manipJoy.povUp().onTrue(intake.toggleIntake()).onFalse(intake.stop());
 
         manipJoy.b().onTrue(arm.oven());
 

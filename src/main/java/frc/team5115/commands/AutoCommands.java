@@ -11,6 +11,7 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import frc.team5115.Constants.AutoConstants;
 import frc.team5115.Constants.SwerveConstants;
 import frc.team5115.subsystems.arm.Arm;
+import frc.team5115.subsystems.arm.Arm.Position;
 import frc.team5115.subsystems.drive.Drivetrain;
 import frc.team5115.subsystems.intake.Intake;
 import java.text.DecimalFormat;
@@ -32,7 +33,9 @@ public class AutoCommands {
     }
 
     public static Command deposit(Intake intake, Arm arm) {
-        return arm.oven().andThen(intake.vomit());
+        return arm.goToAngle(Position.OVEN, 3)
+                .andThen(intake.vomit())
+                .andThen(Commands.waitSeconds(1.5));
     }
 
     /**

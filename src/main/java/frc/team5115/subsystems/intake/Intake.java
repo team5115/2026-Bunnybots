@@ -41,6 +41,10 @@ public class Intake extends SubsystemBase implements MotorContainer {
         return run(Constants.INTAKE_SPEED);
     }
 
+    public Command toggleIntake() {
+        return inputs.appliedVolts1 > 1 ? run(Constants.INTAKE_SPEED) : run(0);
+    }
+
     public Command pantryVomit() {
         return run(Constants.INTAKE_VOMIT_PANTRY_SPEED);
     }

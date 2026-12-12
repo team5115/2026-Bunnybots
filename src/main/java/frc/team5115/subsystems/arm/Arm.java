@@ -8,7 +8,6 @@ import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ArmFeedforward;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.util.Units;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -34,9 +33,9 @@ public class Arm extends SubsystemBase implements MotorContainer {
 
     public enum Position {
         INTAKE(44.6),
-        STOWED(11.8),
+        STOWED(-112),
         OVEN(11),
-        PANTRY(Units.radiansToDegrees(0.35)); // TODO: Put in constants
+        PANTRY(-40); // TODO: Put in constants
 
         public Rotation2d rotation;
 
@@ -56,7 +55,7 @@ public class Arm extends SubsystemBase implements MotorContainer {
             case REAL:
             case REPLAY:
                 ks = 2.1961;
-                pid = new PIDController(9.25, 0.0, 1.75);
+                pid = new PIDController(0.2, 0.0, 0);
                 feedforward = new ArmFeedforward(ks, 0.3, 0.038074, 0.059283); // kg: 561.46
                 break;
             case SIM:
@@ -111,11 +110,11 @@ public class Arm extends SubsystemBase implements MotorContainer {
         // }
 
         // Update the pids and feedforward
-        final double speed =
-                pid.calculate(MathUtil.inputModulus(inputs.armAngle.getDegrees(), -180, 180));
-        double voltage =
-                feedforward.calculate(
-                        MathUtil.inputModulus(position.rotation.getRadians(), -Math.PI, Math.PI), speed);
+        double voltage = pid.calculate(MathUtil.inputModulus(inputs.armAngle.getDegrees(), -180, 180));
+        // double voltage =
+        //         feedforward.calculate(
+        //                 MathUtil.inputModulus(position.rotation.getRadians(), -Math.PI, Math.PI),
+        // speed);
         voltage = MathUtil.clamp(voltage, -10, +10);
 
         if (position == Position.INTAKE
