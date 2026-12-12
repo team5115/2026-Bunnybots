@@ -4,12 +4,12 @@
     {
       "anchor": {
         "x": 0.564,
-        "y": 3.15315828055856
+        "y": 3.35
       },
       "prevControl": null,
       "nextControl": {
         "x": 0.8571763899448037,
-        "y": 3.23792544099418
+        "y": 3.4347671604356202
       },
       "isLocked": false,
       "linkedName": "Oven"
@@ -17,15 +17,15 @@
     {
       "anchor": {
         "x": 5.369,
-        "y": 5.173047769570687
+        "y": 5.05
       },
       "prevControl": {
-        "x": 6.058814071072647,
-        "y": 5.486994970329189
+        "x": 5.59983160082028,
+        "y": 5.1460040210759255
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "Top"
+      "linkedName": null
     }
   ],
   "rotationTargets": [],
