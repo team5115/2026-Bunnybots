@@ -2,6 +2,7 @@ package frc.team5115;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
+import com.pathplanner.lib.commands.PathPlannerAuto;
 import com.pathplanner.lib.path.PathConstraints;
 import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.util.FlippingUtil;
@@ -59,6 +60,7 @@ public class RobotContainer {
 
     // Dashboard inputs
     private final LoggedDashboardChooser<Command> autoChooser;
+    
 
     private final BooleanSupplier hitTargetSupplier;
     private final BooleanConsumer hitTargetConsumer;
@@ -145,6 +147,10 @@ public class RobotContainer {
         // Set up auto routines
         autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
 
+        autoChooser.addOption(
+                "5 Carrot Auto B",
+                new PathPlannerAuto("5 Carrot Auto", true));
+
         // Set up SysId routines
         autoChooser.addOption(
                 "Drive SysId (Quasistatic Forward)",
@@ -213,18 +219,15 @@ public class RobotContainer {
 
         final String armPKey = "Arm P supplier";
         SmartDashboard.putNumber(armPKey, arm.pid.getP());
-        kP =
-                () -> SmartDashboard.getNumber(armPKey, arm.pid.getP());
+        kP = () -> SmartDashboard.getNumber(armPKey, arm.pid.getP());
 
         final String armIKey = "Arm I supplier";
         SmartDashboard.putNumber(armIKey, arm.pid.getI());
-        kI =
-                () -> SmartDashboard.getNumber(armIKey, arm.pid.getI());
+        kI = () -> SmartDashboard.getNumber(armIKey, arm.pid.getI());
 
         final String armDKey = "Arm D supplier";
         SmartDashboard.putNumber(armDKey, arm.pid.getD());
-        kD =
-                () -> SmartDashboard.getNumber(armDKey, arm.pid.getD());
+        kD = () -> SmartDashboard.getNumber(armDKey, arm.pid.getD());
 
         // Initialize bindings and robot faults
         bindings = new Bindings(drivetrain, intake, arm);
@@ -243,27 +246,27 @@ public class RobotContainer {
     }
 
     /** AutonomousPathReplanning - 12/03 TBD TODO: Finish Path and Simulate */
-    public Command getHybridAuto() {
-        try {
-            // Load Chor Paths
-            PathPlannerPath choreoOvenCenter =
-                    PathPlannerPath.fromChoreoTrajectory("Oven_to_Bottom_Center");
-            PathPlannerPath choreoCenterOven =
-                    PathPlannerPath.fromChoreoTrajectory("Bottom_Center_to_Oven");
+//     public Command getHybridAuto() {
+//         try {
+//             // Load Chor Paths
+//             PathPlannerPath choreoOvenCenter =
+//                     PathPlannerPath.fromChoreoTrajectory("Oven_to_Bottom_Center");
+//             PathPlannerPath choreoCenterOven =
+//                     PathPlannerPath.fromChoreoTrajectory("Bottom_Center_to_Oven");
 
-            // Target pose for dynamic OTF
-            Pose2d bottomCarrotPickupPose = new Pose2d(6.125, 3.15, Rotation2d.fromDegrees(0));
+//             // Target pose for dynamic OTF
+//             Pose2d bottomCarrotPickupPose = new Pose2d(6.125, 3.15, Rotation2d.fromDegrees(0));
 
-            return Commands.sequence(
-                    AutoBuilder.followPath(choreoOvenCenter),
-                    Commands.parallel(
-                            AutoBuilder.pathfindToPose(bottomCarrotPickupPose, PATHFINDING_CONSTRAINTS, 0.0),
-                            NamedCommands.getCommand("Intake")));
+//             return Commands.sequence(
+//                     AutoBuilder.followPath(choreoOvenCenter),
+//                     Commands.parallel(
+//                             AutoBuilder.pathfindToPose(bottomCarrotPickupPose, PATHFINDING_CONSTRAINTS, 0.0),
+//                             NamedCommands.getCommand("Intake")));
 
-        } catch (Exception e) {
-            return Commands.print("Failed to load Choreo paths");
-        }
-    }
+//         } catch (Exception e) {
+//             return Commands.print("Failed to load Choreo paths");
+//         }
+//     }
 
     /**
      * Use this to pass the autonomous command to the main {@link Robot} class.

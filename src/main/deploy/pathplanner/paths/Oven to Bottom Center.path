@@ -4,12 +4,12 @@
     {
       "anchor": {
         "x": 0.564,
-        "y": 3.15315828055856
+        "y": 3.35
       },
       "prevControl": null,
       "nextControl": {
         "x": 1.6079793905912783,
-        "y": 3.311264513048747
+        "y": 3.5081062324901873
       },
       "isLocked": false,
       "linkedName": "Oven"
