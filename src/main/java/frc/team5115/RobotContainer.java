@@ -4,15 +4,12 @@ import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 import com.pathplanner.lib.commands.PathPlannerAuto;
 import com.pathplanner.lib.path.PathConstraints;
-import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.util.FlippingUtil;
-import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.util.function.BooleanConsumer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.team5115.commands.AutoCommands;
 import frc.team5115.subsystems.arm.Arm;
@@ -60,7 +57,6 @@ public class RobotContainer {
 
     // Dashboard inputs
     private final LoggedDashboardChooser<Command> autoChooser;
-    
 
     private final BooleanSupplier hitTargetSupplier;
     private final BooleanConsumer hitTargetConsumer;
@@ -147,9 +143,7 @@ public class RobotContainer {
         // Set up auto routines
         autoChooser = new LoggedDashboardChooser<>("Auto Choices", AutoBuilder.buildAutoChooser());
 
-        autoChooser.addOption(
-                "5 Carrot Auto B",
-                new PathPlannerAuto("5 Carrot Auto", true));
+        autoChooser.addOption("5 Carrot Auto B", new PathPlannerAuto("5 Carrot Auto", true));
 
         // Set up SysId routines
         autoChooser.addOption(
@@ -246,27 +240,28 @@ public class RobotContainer {
     }
 
     /** AutonomousPathReplanning - 12/03 TBD TODO: Finish Path and Simulate */
-//     public Command getHybridAuto() {
-//         try {
-//             // Load Chor Paths
-//             PathPlannerPath choreoOvenCenter =
-//                     PathPlannerPath.fromChoreoTrajectory("Oven_to_Bottom_Center");
-//             PathPlannerPath choreoCenterOven =
-//                     PathPlannerPath.fromChoreoTrajectory("Bottom_Center_to_Oven");
+    //     public Command getHybridAuto() {
+    //         try {
+    //             // Load Chor Paths
+    //             PathPlannerPath choreoOvenCenter =
+    //                     PathPlannerPath.fromChoreoTrajectory("Oven_to_Bottom_Center");
+    //             PathPlannerPath choreoCenterOven =
+    //                     PathPlannerPath.fromChoreoTrajectory("Bottom_Center_to_Oven");
 
-//             // Target pose for dynamic OTF
-//             Pose2d bottomCarrotPickupPose = new Pose2d(6.125, 3.15, Rotation2d.fromDegrees(0));
+    //             // Target pose for dynamic OTF
+    //             Pose2d bottomCarrotPickupPose = new Pose2d(6.125, 3.15, Rotation2d.fromDegrees(0));
 
-//             return Commands.sequence(
-//                     AutoBuilder.followPath(choreoOvenCenter),
-//                     Commands.parallel(
-//                             AutoBuilder.pathfindToPose(bottomCarrotPickupPose, PATHFINDING_CONSTRAINTS, 0.0),
-//                             NamedCommands.getCommand("Intake")));
+    //             return Commands.sequence(
+    //                     AutoBuilder.followPath(choreoOvenCenter),
+    //                     Commands.parallel(
+    //                             AutoBuilder.pathfindToPose(bottomCarrotPickupPose,
+    // PATHFINDING_CONSTRAINTS, 0.0),
+    //                             NamedCommands.getCommand("Intake")));
 
-//         } catch (Exception e) {
-//             return Commands.print("Failed to load Choreo paths");
-//         }
-//     }
+    //         } catch (Exception e) {
+    //             return Commands.print("Failed to load Choreo paths");
+    //         }
+    //     }
 
     /**
      * Use this to pass the autonomous command to the main {@link Robot} class.

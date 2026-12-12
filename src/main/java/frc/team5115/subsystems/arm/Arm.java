@@ -30,13 +30,12 @@ public class Arm extends SubsystemBase implements MotorContainer {
     public Trigger filterTrigger;
     private Position position = Position.INTAKE;
 
-    private Rotation2d oldAngle = Rotation2d.fromDegrees(0);
-    public boolean negative = true;
+    @AutoLogOutput public boolean negative = true;
 
     public enum Position {
-        INTAKE(37.3),
+        INTAKE(44.6),
         STOWED(11.8),
-        OVEN(31),
+        OVEN(11),
         PANTRY(Units.radiansToDegrees(0.35)); // TODO: Put in constants
 
         public Rotation2d rotation;
@@ -98,19 +97,18 @@ public class Arm extends SubsystemBase implements MotorContainer {
         Logger.recordOutput(
                 "Arm/RealAngleRads",
                 MathUtil.inputModulus(inputs.armAngle.getRadians(), -Math.PI, Math.PI));
-        Logger.recordOutput("Arm/Real Degrees", inputs.armAngle.getDegrees());
+        double angleDegrees = MathUtil.inputModulus(inputs.armAngle.getDegrees(), -180, 180);
+        Logger.recordOutput("Arm/Real Degrees", angleDegrees);
         Logger.recordOutput("Arm/Setpoint Degrees", pid.getSetpoint());
         Logger.recordOutput("Arm/At Setpoint?", pid.atSetpoint());
 
-        if (inputs.armAngle.getDegrees() > 180 && !negative) {
-            io.setNegative(true);
-            negative = true;
-        } else if (inputs.armAngle.getDegrees() < 0 && negative) {
-            io.setNegative(false);
-            negative = false;
-        }
-
-        oldAngle = inputs.armAngle;
+        // if (inputs.armAngle.getDegrees() > 180 && !negative) {
+        //     io.setNegative(true);
+        //     negative = true;
+        // } else if (inputs.armAngle.getDegrees() < 0 && negative) {
+        //     io.setNegative(false);
+        //     negative = false;
+        // }
 
         // Update the pids and feedforward
         final double speed =
@@ -121,6 +119,11 @@ public class Arm extends SubsystemBase implements MotorContainer {
         voltage = MathUtil.clamp(voltage, -10, +10);
 
         if (position == Position.INTAKE
+                && Math.abs(inputs.armAngle.getDegrees() - pid.getSetpoint()) < 1) {
+            voltage = 0;
+        }
+
+        if (position == Position.STOWED
                 && Math.abs(inputs.armAngle.getDegrees() - pid.getSetpoint()) < 1) {
             voltage = 0;
         }

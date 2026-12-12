@@ -44,10 +44,8 @@ public class ArmIOSparkMax implements ArmIO {
 
     @Override
     public void updateInputs(ArmIOInputs inputs) {
-        inputs.armVelocityRPM = absoluteEncoder.getVelocity() * 60.0;
-        inputs.armAngle =
-                Rotation2d.fromRadians(
-                        negate ? -absoluteEncoder.getPosition() + (Math.PI) : absoluteEncoder.getPosition());
+        inputs.armVelocityRPM = absoluteEncoder.getVelocity();
+        inputs.armAngle = Rotation2d.fromRotations(absoluteEncoder.getPosition());
         inputs.motorVelocityRPM = encoder.getVelocity();
         inputs.currentAmps = motor.getOutputCurrent();
         inputs.appliedVolts = motor.getAppliedOutput() * motor.getBusVoltage();
