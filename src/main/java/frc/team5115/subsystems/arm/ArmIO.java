@@ -28,8 +28,4 @@ public interface ArmIO {
         InterfaceReplayCheck.warnOnNotReplay();
         return new ArrayList<>();
     }
-
-    public default void setNegative(boolean negative) {
-        InterfaceReplayCheck.warnOnNotReplay();
-    }
 }

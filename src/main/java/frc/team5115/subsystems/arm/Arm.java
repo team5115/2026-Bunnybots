@@ -5,7 +5,6 @@ import static edu.wpi.first.units.Units.Volts;
 
 import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.controller.ArmFeedforward;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -22,20 +21,16 @@ import org.littletonrobotics.junction.Logger;
 public class Arm extends SubsystemBase implements MotorContainer {
     private final ArmIO io;
     private final ArmIOInputsAutoLogged inputs = new ArmIOInputsAutoLogged();
-    private final ArmFeedforward feedforward;
     public final PIDController pid;
-    private final double ks;
     private final SysIdRoutine sysId;
     public Trigger filterTrigger;
     private Position position = Position.INTAKE;
-
-    @AutoLogOutput public boolean negative = true;
 
     public enum Position {
         INTAKE(44.6),
         STOWED(-112),
         OVEN(11),
-        PANTRY(-40); // TODO: Put in constants
+        PANTRY(-40);
 
         public Rotation2d rotation;
 
@@ -54,18 +49,12 @@ public class Arm extends SubsystemBase implements MotorContainer {
         switch (Constants.currentMode) {
             case REAL:
             case REPLAY:
-                ks = 2.1961;
                 pid = new PIDController(0.15, 0.0, 0);
-                feedforward = new ArmFeedforward(ks, 0.3, 0.038074, 0.059283); // kg: 561.46
                 break;
             case SIM:
-                ks = 0.0;
-                feedforward = new ArmFeedforward(ks, 0.35, 0.135, 0.05);
                 pid = new PIDController(0.1, 0.0, 0.0);
                 break;
             default:
-                ks = 0.0;
-                feedforward = new ArmFeedforward(ks, 0.0, 0, 0.0);
                 pid = new PIDController(0.0, 0.0, 0.0);
                 break;
         }
@@ -101,27 +90,16 @@ public class Arm extends SubsystemBase implements MotorContainer {
         Logger.recordOutput("Arm/Setpoint Degrees", pid.getSetpoint());
         Logger.recordOutput("Arm/At Setpoint?", pid.atSetpoint());
 
-        // if (inputs.armAngle.getDegrees() > 180 && !negative) {
-        //     io.setNegative(true);
-        //     negative = true;
-        // } else if (inputs.armAngle.getDegrees() < 0 && negative) {
-        //     io.setNegative(false);
-        //     negative = false;
-        // }
-
-        // Update the pids and feedforward
+        // Update the pids
         double voltage = pid.calculate(MathUtil.inputModulus(inputs.armAngle.getDegrees(), -180, 180));
-        // double voltage =
-        //         feedforward.calculate(
-        //                 MathUtil.inputModulus(position.rotation.getRadians(), -Math.PI, Math.PI),
-        // speed);
+
         voltage = MathUtil.clamp(voltage, -10, +10);
 
+        // Remove voltage from arm if at a hard stop
         if (position == Position.INTAKE
                 && Math.abs(inputs.armAngle.getDegrees() - pid.getSetpoint()) < 8) {
             voltage = 0;
         }
-
         if (position == Position.STOWED
                 && Math.abs(inputs.armAngle.getDegrees() - pid.getSetpoint()) < 1) {
             voltage = 0;
