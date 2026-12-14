@@ -55,7 +55,7 @@ public class Arm extends SubsystemBase implements MotorContainer {
             case REAL:
             case REPLAY:
                 ks = 2.1961;
-                pid = new PIDController(0.2, 0.0, 0);
+                pid = new PIDController(0.15, 0.0, 0);
                 feedforward = new ArmFeedforward(ks, 0.3, 0.038074, 0.059283); // kg: 561.46
                 break;
             case SIM:
@@ -118,7 +118,7 @@ public class Arm extends SubsystemBase implements MotorContainer {
         voltage = MathUtil.clamp(voltage, -10, +10);
 
         if (position == Position.INTAKE
-                && Math.abs(inputs.armAngle.getDegrees() - pid.getSetpoint()) < 1) {
+                && Math.abs(inputs.armAngle.getDegrees() - pid.getSetpoint()) < 8) {
             voltage = 0;
         }
 

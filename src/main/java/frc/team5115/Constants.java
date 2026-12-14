@@ -57,7 +57,7 @@ public final class Constants {
 
     public static final double LOOP_PERIOD_SECS = 0.02;
 
-    public static final double INTAKE_SPEED = 0.3;
+    public static final double INTAKE_SPEED = 0.4;
     public static final double INTAKE_VOMIT_SPEED = -0.6;
     public static final double INTAKE_VOMIT_PANTRY_SPEED = -0.3;
 
