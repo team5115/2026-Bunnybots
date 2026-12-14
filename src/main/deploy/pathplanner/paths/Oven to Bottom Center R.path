@@ -4,12 +4,12 @@
     {
       "anchor": {
         "x": 15.963,
-        "y": 3.15315828055856
+        "y": 3.5
       },
       "prevControl": null,
       "nextControl": {
         "x": 14.875673985485687,
-        "y": 3.181400422562194
+        "y": 3.5282421420036343
       },
       "isLocked": false,
       "linkedName": "Oven R"
